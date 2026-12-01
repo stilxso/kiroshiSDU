@@ -34,6 +34,11 @@ public class DriverTelemetry {
         add(key, ok ? "OK" : "NO");
     }
 
+    public void line(String text) {
+        ds.addLine(text);
+        panels.addLine(text);
+    }
+
     public void header(String text) {
         ds.addLine("--- " + text + " ---");
         panels.addLine(text);

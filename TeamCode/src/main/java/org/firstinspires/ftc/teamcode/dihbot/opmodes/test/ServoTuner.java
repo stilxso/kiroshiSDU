@@ -31,9 +31,9 @@ public class ServoTuner extends LinearOpMode {
         DriverTelemetry tel = new DriverTelemetry(telemetry);
         tel.setDecimals(3);
 
-        tel.add("controls", "X / B prev / next servo");
-        tel.add("", "dpad up/down +-0.01 | RB/LB +-0.001 | A send to servo");
-        tel.add("", "a servo gets no signal until you touch it");
+        tel.line("X / B prev / next servo");
+        tel.line("dpad up/down +-0.01 | RB/LB +-0.001 | A send to servo");
+        tel.line("a servo gets no signal until you touch it");
         tel.update();
         waitForStart();
 

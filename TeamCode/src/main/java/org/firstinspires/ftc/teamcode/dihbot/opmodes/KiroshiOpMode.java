@@ -22,6 +22,7 @@ public abstract class KiroshiOpMode extends CommandOpMode {
 
     @Override
     public final void initialize() {
+        CommandScheduler.getInstance().reset();
         autoEndPose = Saver.takeAutoEndPose();
         preInit();
         build();

@@ -26,9 +26,9 @@ public class TurretZeroTest extends LinearOpMode {
         double pos = centerPos;
         boolean ninety = false;
 
-        tel.add("controls", "dpad up/down +-0.01 | RB/LB +-0.001");
-        tel.add("", "A center | B toggle center / +90 deg | X min | Y max");
-        tel.add("", "servos move only after START");
+        tel.line("dpad up/down +-0.01 | RB/LB +-0.001");
+        tel.line("A center | B toggle center / +90 deg | X min | Y max");
+        tel.line("servos move only after START");
         tel.update();
         waitForStart();
 

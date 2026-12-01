@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.dihbot.subsystems;
 
-import static org.firstinspires.ftc.teamcode.dihbot.consts.PbConsts.*;
 import static org.firstinspires.ftc.teamcode.dihbot.consts.PbConsts.closedPos;
 import static org.firstinspires.ftc.teamcode.dihbot.consts.PbConsts.openPos;
 
@@ -8,8 +7,9 @@ import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class PushbackSubsystem extends SubsystemBase {
-    private ServoEx pushback;
-    private double pushbackPos = closedPos;
+    private final ServoEx pushback;
+    private boolean open = false;
+    private double customPos = Double.NaN;
 
     public PushbackSubsystem(ServoEx pushback){
         this.pushback = pushback;
@@ -18,22 +18,25 @@ public class PushbackSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         super.periodic();
-        pushback.set(pushbackPos);
+        pushback.set(getPushbackPos());
     }
 
     public void open(){
-        pushbackPos = openPos;
+        customPos = Double.NaN;
+        open = true;
     }
 
     public void close(){
-        pushbackPos = closedPos;
+        customPos = Double.NaN;
+        open = false;
     }
 
     public void setPushbackPos(double pushbackPos) {
-        this.pushbackPos = pushbackPos;
+        customPos = pushbackPos;
     }
 
     public double getPushbackPos() {
-        return pushbackPos;
+        if (!Double.isNaN(customPos)) return customPos;
+        return open ? openPos : closedPos;
     }
 }

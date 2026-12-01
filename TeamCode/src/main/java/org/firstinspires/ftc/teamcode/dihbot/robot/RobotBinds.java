@@ -9,11 +9,12 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.StartEndCommand;
-import com.seattlesolvers.solverslib.command.WaitCommand;
+import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
@@ -102,11 +103,13 @@ public class RobotBinds extends RobotContainer {
     }
 
     private Command resetPose(Pose pose) {
+        ElapsedTime waitTimer = new ElapsedTime();
         return new SequentialCommandGroup(
                 new InstantCommand(() -> {
                     if (pinpoint != null) pinpoint.recalibrateIMU();
+                    waitTimer.reset();
                 }),
-                new WaitCommand((long) TeleOpConsts.resetWaitMs),
+                new WaitUntilCommand(() -> waitTimer.milliseconds() >= TeleOpConsts.resetWaitMs),
                 new InstantCommand(() -> {
                     if (getFollower() != null) getFollower().setPose(pose);
                     if (turretAim != null) turretAim.resetOffset();
