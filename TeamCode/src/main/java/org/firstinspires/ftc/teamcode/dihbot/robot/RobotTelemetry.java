@@ -44,6 +44,7 @@ public class RobotTelemetry {
         robot.getShooterSubsystem().telemetry(tel);
         robot.getHoodSubsystem().telemetry(tel);
         robot.getTurretSubsystem().telemetry(tel);
+        if (robot.getFollower() != null) robot.getMotion().telemetry(tel);
 
         IntakeSubsystem intake = robot.getIntakeSubsystem();
         tel.header("intake");

@@ -62,15 +62,15 @@ public class ShooterTuner extends KiroshiOpMode {
         t.add("mode", openLoop ? "OPEN LOOP (kV / kS)" : "CLOSED LOOP (kP)");
         t.status("running", running);
         t.add(openLoop ? "power @13V" : "target rpm", openLoop ? openPower : rpm);
-        if (openLoop && running && shooter.getFilteredVel() > 100) {
-            t.add("kV if kS is right", (openPower - ShooterConsts.kS) / shooter.getFilteredVel());
+        if (openLoop && running && shooter.getRpm() > 100) {
+            t.add("kV if kS is right", (openPower - ShooterConsts.kS) / shooter.getRpm());
         }
         t.header("controls");
         t.line("A open-loop / closed-loop | X start / stop");
         t.line("dpad up/down +-0.05 or +-100 rpm | RB/LB +-0.01 or +-10 rpm");
         t.line("hold Y = feed balls (stopper open + transfer)");
         t.header("how to");
-        t.line("open loop: write down (power, filtered rpm) at 3+ powers");
+        t.line("open loop: write down (power, rpm) at 3+ powers");
         t.line("fit a line: slope = kV, power at 0 rpm = kS");
         t.line("closed loop: raise kP until recovery after Y-feed is fast, no oscillation");
     }

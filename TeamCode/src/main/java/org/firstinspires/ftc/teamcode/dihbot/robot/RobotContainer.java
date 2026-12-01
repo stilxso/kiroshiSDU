@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.dihbot.subsystems.StopperSubsystem;
 import org.firstinspires.ftc.teamcode.dihbot.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.dihbot.utils.ConfigLUT;
 import org.firstinspires.ftc.teamcode.dihbot.utils.Field.Alliance;
+import org.firstinspires.ftc.teamcode.dihbot.utils.RobotMotion;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class RobotContainer {
@@ -32,6 +33,7 @@ public class RobotContainer {
     private final StopperSubsystem stopperSubsystem;
     private final PushbackSubsystem pushbackSubsystem;
     private final LimelightSubsystem limelightSubsystem;
+    private final RobotMotion motion = new RobotMotion();
 
     private final Alliance alliance;
     private final ConfigLUT rpmLUT;
@@ -52,9 +54,11 @@ public class RobotContainer {
 
         ServoEx turretL = new ServoEx(hw, "turretL");
         ServoEx turretR = new ServoEx(hw, "turretR");
+        turretL.setCachingTolerance(0.001);
+        turretR.setCachingTolerance(0.001);
         turretSubsystem = new TurretSubsystem(turretL, turretR);
 
-        hoodSubsystem = new HoodSubsystem(new ServoEx(hw, "hood"));
+        hoodSubsystem = new HoodSubsystem(new ServoEx(hw, "hood").setCachingTolerance(0.001));
 
         MotorEx intakeL = new MotorEx(hw, "intakeL");
         MotorEx intakeR = new MotorEx(hw, "intakeR");
@@ -122,6 +126,10 @@ public class RobotContainer {
 
     public TurretSubsystem getTurretSubsystem() {
         return turretSubsystem;
+    }
+
+    public RobotMotion getMotion() {
+        return motion;
     }
 
     public Follower getFollower() {

@@ -33,7 +33,7 @@ public class HoodTrackCommand extends CommandBase {
     public static double rpmComp(ShooterSubsystem shooter) {
         double target = shooter.getTargetRPM();
         if (target <= 0) return 0;
-        return MathUtils.clamp(kHoodPerRpm * (shooter.getFilteredVel() - target), -maxRpmComp, maxRpmComp);
+        return MathUtils.clamp(kHoodPerRpm * (shooter.getRpm() - target), -maxRpmComp, maxRpmComp);
     }
 
     public double getComp() {

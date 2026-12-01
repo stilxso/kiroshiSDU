@@ -10,7 +10,8 @@ public class ShooterConsts {
     public static double fullPowerGate = 0.03;
     public static double tolerance = 50;
     public static double readyDebounceMs = 50;
-    public static double velocityTau = 0.03;
+    public static double kalmanQ = 1e8;
+    public static double kalmanR = 400;
     public static double encoderFaultPower = 0.5;
     public static double encoderFaultRpm = 100;
     public static double encoderFaultMs = 300;

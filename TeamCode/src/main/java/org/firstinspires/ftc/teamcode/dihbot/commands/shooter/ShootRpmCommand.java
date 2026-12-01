@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.dihbot.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.dihbot.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.dihbot.subsystems.StopperSubsystem;
 
+import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
 public class ShootRpmCommand extends ParallelCommandGroup {
@@ -21,14 +22,23 @@ public class ShootRpmCommand extends ParallelCommandGroup {
                            ShooterSubsystem shooter,
                            StopperSubsystem stopper, IntakeSubsystem intake,
                            Command... extra){
-        super(build(targetVelocity, shooter, stopper, intake, extra));
+        this(targetVelocity, () -> true, shooter, stopper, intake, extra);
+    }
+
+    public ShootRpmCommand(DoubleSupplier targetVelocity,
+                           BooleanSupplier canFeed,
+                           ShooterSubsystem shooter,
+                           StopperSubsystem stopper, IntakeSubsystem intake,
+                           Command... extra){
+        super(build(targetVelocity, canFeed, shooter, stopper, intake, extra));
         this.stopper = stopper;
         this.intake = intake;
 
         addRequirements(stopper, intake);
     }
 
-    private static Command[] build(DoubleSupplier targetVelocity, ShooterSubsystem shooter,
+    private static Command[] build(DoubleSupplier targetVelocity, BooleanSupplier canFeed,
+                                   ShooterSubsystem shooter,
                                    StopperSubsystem stopper, IntakeSubsystem intake, Command[] extra) {
         Command[] all = new Command[2 + extra.length];
         all[0] = shooter.spinUp(targetVelocity);
@@ -37,7 +47,7 @@ public class ShootRpmCommand extends ParallelCommandGroup {
                 new InstantCommand(stopper::open),
                 new WaitUntilCommand(stopper::isMoved),
                 new RunCommand(() -> {
-                    if (shooter.isReady()) intake.transfer();
+                    if (shooter.isReady() && canFeed.getAsBoolean()) intake.transfer();
                     else intake.stop();
                 })
         );

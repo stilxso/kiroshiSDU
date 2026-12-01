@@ -12,6 +12,7 @@ public class IntakeSubsystem extends SubsystemBase {
     private MotorEx intakeL, intakeR;
     private double powerR = 0;
     private double powerL = 0;
+    private double current = 0;
 
     public IntakeSubsystem(MotorEx intakeL, MotorEx intakeR){
         this.intakeL = intakeL;
@@ -25,6 +26,7 @@ public class IntakeSubsystem extends SubsystemBase {
         intakeL.set(powerL);
         intakeR.set(powerR);
 
+        current = powerL != 0 ? intakeL.getCurrent(CurrentUnit.MILLIAMPS) : 0;
     }
 
     public void setPower(double power) {
@@ -53,10 +55,10 @@ public class IntakeSubsystem extends SubsystemBase {
     }
 
     public boolean isFull(){
-        return intakeL.getCurrent(CurrentUnit.MILLIAMPS) > 5400;
+        return current > 5400;
     }
 
     public double getCurrent(){
-        return intakeL.getCurrent(CurrentUnit.MILLIAMPS);
+        return current;
     }
 }

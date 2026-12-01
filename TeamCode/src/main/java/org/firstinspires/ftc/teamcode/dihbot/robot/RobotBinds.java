@@ -99,6 +99,7 @@ public class RobotBinds extends RobotContainer {
         Follower follower = getFollower();
         if (follower == null) return;
         follower.update();
+        getMotion().update(follower.pose(), follower.velocity());
         hives.selectNearest(follower.pose().y());
     }
 
